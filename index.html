@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <title>PetBot - Pets & Smart Robots</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    background: #174d37;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 12px;
+}
+
+.nav-link:hover {
+    color: #a7e7b8 !important;
+}
+
+.hero {
+    background: #eaf8ee;
+    padding: 75px 0;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    color: #174d37;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.green {
+    color: #26965b;
+}
+
+.hero-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+.hero-card {
+    background: white;
+    border-radius: 20px;
+    padding: 12px;
+    height: 100%;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.hero-card h5 {
+    color: #174d37;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.btn-success {
+    background: #208451;
+    border: none;
+    padding: 12px 25px;
+}
+
+section {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #174d37;
+    font-weight: bold;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+.about-img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text {
+    line-height: 1.9;
+}
+
+.pets-section {
+    background: #f1f9f3;
+}
+
+.robots-section {
+    background: #eaf8ee;
+}
+
+.pet-card, .robot-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.pet-card:hover, .robot-card:hover {
+    transform: translateY(-8px);
+}
+
+.pet-card img, .robot-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.card-content h4 {
+    color: #174d37;
+}
+
+.care-card {
+    background: #eff9f2;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.care-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.care-card div {
+    padding: 18px;
+    text-align: center;
+}
+
+.chat-section {
+    background: #eaf8ee;
+}
+
+.chat-box {
+    max-width: 520px;
+    background: white;
+    border-radius: 20px;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+.chat-header {
+    background: #174d37;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-header img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.chat-messages {
+    height: 300px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.bot-message, .user-message {
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: #e5f5e9;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #174d37;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+}
+
+.chat-input button {
+    background: #208451;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+}
+
+.contact-section {
+    text-align: center;
+}
+
+footer {
+    background: #174d37;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:768px) {
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 50px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#home">PetBot</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#pets">Pets</a></li>
+<li class="nav-item"><a class="nav-link" href="#robots">Robots</a></li>
+<li class="nav-item"><a class="nav-link" href="#care">Pet Care</a></li>
+<li class="nav-item"><a class="nav-link" href="#chat">Chatbot</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1>
+Welcome to <span class="green">PetBot</span>
+</h1>
+
+<h3>Your Pets & Smart Robot Assistant</h3>
+
+<p>
+PetBot is a special platform where you can
+explore lovely pets and smart robots.
+Learn about animals, discover robot technology
+and get helpful pet care information.
+</p>
+
+<a href="#pets" class="btn btn-success">
+Explore Pets
+</a>
+
+<a href="#robots" class="btn btn-outline-success">
+Explore Robots
+</a>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="row g-3">
+
+<div class="col-6">
+<div class="hero-card">
+<img class="hero-img"
+src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600"
+alt="Cute dog">
+<h5>Lovely Pets</h5>
+</div>
+</div>
+
+<div class="col-6">
+<div class="hero-card">
+<img class="hero-img"
+src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=600"
+alt="Robot technology">
+<h5>Smart Robots</h5>
+</div>
+</div>
+
+<div class="col-12">
+<img class="hero-img"
+src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=900"
+alt="Happy dog">
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+<div class="container">
+
+<h2 class="section-title">About PetBot</h2>
+<p class="section-desc">
+Discover the world of pets and smart technology.
+</p>
+
+<div class="row align-items-center g-4">
+
+<div class="col-md-6">
+<img class="about-img"
+src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=800"
+alt="Robot technology">
+</div>
+
+<div class="col-md-6">
+<h3 class="green">Pets Meet Technology</h3>
+
+<p class="about-text">
+PetBot is a platform designed for pet lovers
+and technology enthusiasts. It brings together
+the beauty of animals and the innovation of robots.
+</p>
+
+<p class="about-text">
+Our website provides information about different
+pets, smart robots, pet health, feeding and grooming.
+</p>
+
+<p class="about-text">
+Our mission is to make learning about pets
+and technology simple and enjoyable.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PETS SECTION -->
+<section class="pets-section" id="pets">
+<div class="container">
+
+<h2 class="section-title">Our Lovely Pets</h2>
+<p class="section-desc">
+Meet our adorable animal friends.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=700" alt="Cat">
+<div class="card-content">
+<h4>Cats</h4>
+<p>Discover cat breeds and their daily care.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=700" alt="Dog">
+<div class="card-content">
+<h4>Dogs</h4>
+<p>Learn how to keep dogs happy and healthy.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=700" alt="Hamster">
+<div class="card-content">
+<h4>Hamsters</h4>
+<p>Explore the world of small pets.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=700" alt="Rabbit">
+<div class="card-content">
+<h4>Rabbits</h4>
+<p>Learn about rabbit feeding and grooming.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=700" alt="Kitten">
+<div class="card-content">
+<h4>Kittens</h4>
+<p>Meet adorable little feline friends.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=700" alt="Puppy">
+<div class="card-content">
+<h4>Puppies</h4>
+<p>Discover how to care for young dogs.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ROBOTS SECTION -->
+<section class="robots-section" id="robots">
+<div class="container">
+
+<h2 class="section-title">Our Smart Robots</h2>
+<p class="section-desc">
+Explore the exciting world of robotic technology.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="robot-card">
+<img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=700" alt="Robot">
+<div class="card-content">
+<h4>Smart Robot</h4>
+<p>Robots use technology to perform different tasks.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="robot-card">
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700" alt="Robot">
+<div class="card-content">
+<h4>AI Robot</h4>
+<p>Artificial intelligence helps machines understand information.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="robot-card">
+<img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700" alt="Robot technology">
+<div class="card-content">
+<h4>Robot Technology</h4>
+<p>Discover modern robotics and innovation.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PET CARE SECTION -->
+<section id="care">
+<div class="container">
+
+<h2 class="section-title">Pet Care Tips</h2>
+<p class="section-desc">
+Learn how to take care of your lovely pets.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="care-card">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Food">
+<div>
+<h5>Healthy Food</h5>
+<p>Give pets suitable nutritious food.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="care-card">
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600" alt="Vet">
+<div>
+<h5>Health Care</h5>
+<p>Arrange regular veterinary checkups.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="care-card">
+<img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600" alt="Grooming">
+<div>
+<h5>Grooming</h5>
+<p>Keep your pet clean and comfortable.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="care-card">
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600" alt="Dog">
+<div>
+<h5>Exercise</h5>
+<p>Provide daily exercise and playtime.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PETBOT CHATBOT -->
+<section class="chat-section" id="chat">
+<div class="container">
+
+<h2 class="section-title">Meet PetBot Assistant</h2>
+<p class="section-desc">
+Ask questions and get helpful pet information.
+</p>
+
+<div class="chat-box">
+
+<div class="chat-header">
+
+<img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=200" alt="PetBot profile">
+
+<div>
+<strong>PetBot Assistant</strong><br>
+<small>Online Assistant</small>
+</div>
+
+</div>
+
+<div class="chat-messages" id="messages">
+<div class="bot-message">
+Hello! Welcome to PetBot. How can I help you?
+</div>
+</div>
+
+<form class="chat-input" id="chatForm">
+
+<input type="text" id="userInput"
+placeholder="Ask about pets or robots..." required>
+
+<button type="submit">Send</button>
+
+</form>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<div class="container">
+
+<h2 class="section-title">Contact Us</h2>
+
+<p>Have questions about pets or robots?</p>
+<p>Email: petbot@example.com</p>
+<p>Thank you for visiting our PetBot website!</p>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>PetBot | Pets & Smart Technology</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- JAVASCRIPT CHATBOT -->
+<script>
+
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+
+    const div = document.createElement("div");
+
+    div.className = type;
+    div.textContent = text;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function getReply(question) {
+
+    const q = question.toLowerCase();
+
+    if(q.includes("hello") || q.includes("hi") || q.includes("salam")) {
+        return "Hello! Welcome to PetBot. How can I help you?";
+    }
+
+    if(q.includes("dog")) {
+        return "Dogs need healthy food, clean water, exercise and regular veterinary checkups.";
+    }
+
+    if(q.includes("cat")) {
+        return "Cats need nutritious food, clean water, a clean litter box and regular care.";
+    }
+
+    if(q.includes("rabbit")) {
+        return "Rabbits need unlimited grass hay, fresh water and a safe clean environment.";
+    }
+
+    if(q.includes("pet")) {
+        return "Pets need love, proper nutrition, cleanliness and regular veterinary care.";
+    }
+
+    if(q.includes("robot") || q.includes("bot")) {
+        return "I am PetBot! I am your virtual assistant. I can answer basic questions about pets and robots.";
+    }
+
+    if(q.includes("food")) {
+        return "Give your pet food suitable for its species, age and health.";
+    }
+
+    if(q.includes("health") || q.includes("sick")) {
+        return "If your pet looks sick or behaves unusually, contact a veterinarian.";
+    }
+
+    if(q.includes("thank")) {
+        return "You're welcome! Thank you for visiting PetBot.";
+    }
+
+    return "I am PetBot! You can ask me about cats, dogs, rabbits, robots and pet care.";
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const question = input.value.trim();
+
+    if(question === "") return;
+
+    addMessage(question, "user-message");
+
+    input.value = "";
+
+    setTimeout(function() {
+
+        const reply = getReply(question);
+
+        addMessage(reply, "bot-message");
+
+    }, 500);
+
+});
+
+</script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+    
+</body>
+</html>
